@@ -203,7 +203,14 @@ var PH=[
 ['photo2.jpg','You, me and a thousand lights'],
 ['photo3.jpg','Together, forever']
 ];
-$('#pc').innerHTML=PH.map(function(p){return'<div class="c ph"><img src="'+p[0]+'" alt="'+p[1]+'"><p>'+p[1]+'</p></div>'}).join('');
+document.getElementById('pc').innerHTML = PH.map(function(p) {
+  return `
+    <div class="ph">
+      <img src="./${p[0]}" alt="${p[1]}" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <p>${p[1]}</p>
+    </div>
+  `;
+}).join('');
 function car(root,dots){var cs=[].slice.call(root.children),n=cs.length,i=0,sx=null;dots.innerHTML=cs.map(function(){return'<i></i>'}).join('');var ds=[].slice.call(dots.children);
 function dist(k){return((k-i+n/2)%n+n)%n-n/2}
 function lay(){cs.forEach(function(c,k){var d=dist(k),a=Math.abs(d);c.style.transform='translate3d('+d*56+'%,'+a*10+'px,'+(-a*60)+'px) rotateY('+(-d*30)+'deg) scale('+(1-a*.1)+')';c.style.zIndex=9-Math.round(a);c.style.opacity=a>1.1?0:1;c.style.pointerEvents=a>1.1?'none':'auto';c.classList.toggle('s',a>.4)});ds.forEach(function(e,k){e.classList.toggle('on',k==i)})}
