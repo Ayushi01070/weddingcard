@@ -199,9 +199,9 @@ h+='<div class="rs" data-k="2" style="left:-34px;bottom:-30px;width:150px"><img 
 var F=[['Haldi','🌼','Thursday, 26 Nov 2026','Time &amp; place to be shared','Wear yellow','#f2c230','h'],['Mehendi','🌿','Friday, 27 Nov 2026','Time &amp; place to be shared','Wear green','#3f9a54','m'],['Sangeet','💃','Saturday, 28 Nov 2026','Time &amp; place to be shared','Indo-western · purple &amp; pink','linear-gradient(#8a4fc4,#e58aa8)','s'],['Baraat &amp; Pheras','🔥','Monday, 30 Nov 2026','Pheras at 4:00 PM · Danapith Fire Station','Festive · red &amp; gold','linear-gradient(#c8202e,#d9b45b)','p']];
 $('#fc').innerHTML=F.map(function(f){return'<div class="c fc"><div class="bg" style="background-image:url('+scene(f[6])+')"></div><span class="ic">'+f[1]+'</span><div class="tx"><h3>'+f[0]+'</h3><b>'+f[2]+'</b><br>'+f[3]+'<div class="dr"><span class="sw" style="background:'+f[5]+'"></span><span>'+f[4]+'</span></div></div></div>'}).join('');
 var PH=[
-  ['photos/photo1.jpg','Where every smile began'],
-  ['photos/photo2.jpg','You, me and a thousand lights'],
-  ['photos/photo3.jpg','Together, forever']
+['photo1.jpg','Where every smile began'],
+['photo2.jpg','You, me and a thousand lights'],
+['photo3.jpg','Together, forever']
 ];
 $('#pc').innerHTML=PH.map(function(p){return'<div class="c ph"><img src="'+p[0]+'" alt="'+p[1]+'"><p>'+p[1]+'</p></div>'}).join('');
 function car(root,dots){var cs=[].slice.call(root.children),n=cs.length,i=0,sx=null;dots.innerHTML=cs.map(function(){return'<i></i>'}).join('');var ds=[].slice.call(dots.children);
