@@ -103,6 +103,81 @@ img.med{object-fit:cover}
 @keyframes pb{50%{transform:translateY(-6px)}}
 #mu{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);background:var(--wine);color:var(--ch);font-size:14px;cursor:pointer}
 img.med{padding:0!important;border:none!important;background:none!important;box-shadow:0 4px 14px rgba(110,31,47,.3)!important}
+/* Equal-size, vertically stacked wedding photo gallery */
+#pc {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 25px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  perspective: none !important;
+  overflow: visible !important;
+  touch-action: auto !important;
+}
+#pc .ph {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  flex: 0 0 auto !important;
+  width: min(82vw, 340px) !important;
+  height: 420px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 22px rgba(110,31,47,.22) !important;
+}
+#pc .ph img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 14px !important;
+}
+#pc .ph p {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  margin: 0 !important;
+  padding: 30px 12px 14px !important;
+  background: linear-gradient(transparent, rgba(60,10,25,.8)) !important;
+  color: #fff !important;
+  text-align: center !important;
+}
+.photo-missing{background:#ead6d3;display:flex;align-items:center;justify-content:center;color:#6e1f2f;padding:12px;text-align:center}
+
+/* Responsive layout improvements for phones, tablets and desktops */
+html{scroll-behavior:smooth}
+section{width:min(100%,760px);max-width:760px;padding:clamp(42px,6vw,72px) clamp(14px,4vw,28px)}
+#p1{width:min(100%,760px);height:auto;min-height:100svh;max-height:none;padding:clamp(24px,5svh,54px) clamp(14px,4vw,28px);gap:clamp(8px,1.1svh,16px)}
+#rc{width:100%;max-width:620px}
+.car{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
+#sw{max-width:330px;width:100%}
+#pp{max-width:100%}
+.map{width:100%}
+.map svg{display:block;width:100%;height:auto}
+#pc .ph{width:min(88vw,380px)!important;height:clamp(260px,75vw,420px)!important}
+#pc .ph img{height:100%!important}
+#cdl{white-space:normal;text-align:center;font-size:clamp(11px,3.4vw,15px)}
+.btn{max-width:100%;white-space:normal}
+@media (min-width:700px){
+  section{padding-top:76px;padding-bottom:76px}
+  #p1{min-height:min(100svh,900px)}
+  #pc .ph{width:min(70vw,380px)!important;height:420px!important}
+}
+@media (max-width:380px){
+  h2{font-size:clamp(24px,7vw,30px)}
+  #p1 .med{width:8svh;height:8svh}
+  .tg{font-size:10px;letter-spacing:.14em}
+  .nm{font-size:clamp(27px,9vw,36px)}
+  .sm,.inv{font-size:12px}
+  #pp{height:320px;padding:12px}
+  #pp .d{font-size:68px}
+  .btn{padding:10px 16px;font-size:12px}
+}
+
 </style></head><body class="lock">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8f6a1f"/></linearGradient>
 <symbol id="gn" viewBox="0 0 100 100"><g fill="url(#g)" stroke="#7a5516" stroke-width="1.4" stroke-linejoin="round"><ellipse cx="20" cy="52" rx="15" ry="22"/><ellipse cx="80" cy="52" rx="15" ry="22"/><path d="M33 30L38 12 45 24 50 8 55 24 62 12 67 30Z"/><ellipse cx="50" cy="50" rx="22" ry="24"/><path d="M44 62C42 80 36 82 44 92 50 98 60 92 54 84 52 78 56 72 56 62Z"/><circle cx="41" cy="46" r="2" fill="#4a1220"/><circle cx="59" cy="46" r="2" fill="#4a1220"/></g><path d="M50 32v8" stroke="#8e2c3f" stroke-width="3"/></symbol></defs></svg>
@@ -119,8 +194,8 @@ img.med{padding:0!important;border:none!important;background:none!important;box-
 </div>
 
 <div id="deco"></div><canvas id="fx"></canvas>
-<audio id="au" loop preload="auto" src="song.mp3"></audio>
-<button id="mu" aria-label="Play or pause music">❚❚</button>
+<audio id="au" loop preload="auto" playsinline src="https://ayushi01070.github.io/weddingcard/song.mp3"></audio>
+<button id="mu" aria-label="Play music">▶</button>
 
 <div id="main">
 <section id="p1" class="off">
@@ -139,11 +214,11 @@ img.med{padding:0!important;border:none!important;background:none!important;box-
   <p class="eb bi">Save the Date</p><h2 class="bi">Pull to reveal</h2>
   <div id="sw"><div id="rod"></div>
     <div id="pp"><img class="cr" data-r="1" style="left:-8px;top:-8px" alt=""><img class="cr" data-r="1" style="right:-8px;top:-8px;transform:scaleX(-1)" alt=""><img class="med" data-gn alt="Ganesh ji">
-      <p class="eb" style="margin:0">Monday</p><div class="d">30</div><p class="pf" style="font-size:22px;color:var(--wine)">November 2026</p><p style="font-size:12px;margin-top:6px;letter-spacing:.1em">PHERAS · 4:00 PM</p>
+      <p class="eb" style="margin:0">Tuesday</p><div class="d">30</div><p class="pf" style="font-size:22px;color:var(--wine)">November 2027</p><p style="font-size:12px;margin-top:6px;letter-spacing:.1em">PHERAS · 4:00 PM</p>
       <img class="cr" data-r="1" style="left:-8px;bottom:-8px;transform:scaleY(-1)" alt=""><img class="cr" data-r="1" style="right:-8px;bottom:-8px;transform:scale(-1)" alt=""></div>
     <div id="roll"><div id="tas"><i></i><b></b></div></div><div id="fing">👆</div></div>
   <div id="cdl" class="bi">— d · — h · — m · — s</div>
-  <a class="btn bi" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20%E2%80%93%20Pheras&dates=20261130T103000Z/20261130T143000Z&location=Danapith%20Fire%20Station%2C%20Khadia%2C%20Ahmedabad">Add to calendar</a>
+  <a class="btn bi" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20%E2%80%93%20Pheras&dates=20271130T103000Z/20271130T143000Z&location=Danapith%20Fire%20Station%2C%20Khadia%2C%20Ahmedabad">Add to calendar</a>
 </section>
 
 <section class="off"><p class="eb bi">Wedding Festivities</p><h2 class="bi">Join the celebrations</h2><p class="sm bi">Swipe to explore</p><div class="car" id="fc"></div><div class="dots" id="fd"></div></section>
@@ -152,7 +227,7 @@ img.med{padding:0!important;border:none!important;background:none!important;box-
 
 <section class="off"><div id="rc" class="bi"><img class="fb" data-r="2" style="left:-18px;top:-18px" alt=""><img class="fb" data-r="2" style="right:-18px;bottom:-18px" alt="">
   <span class="sp2" style="left:18%;top:14%">✦</span><span class="sp2" style="right:20%;top:22%;animation-delay:.8s">✦</span><span class="sp2" style="left:14%;bottom:18%;animation-delay:1.4s">✧</span><span class="sp2" style="right:26%;bottom:12%;animation-delay:.4s">✦</span>
-  <p class="eb" style="color:var(--ch)">Grand Reception</p><h2>An evening of joy</h2><p class="big">Tuesday, 1 December 2026</p><p style="margin:2px 0 8px">7:00 PM · Danapith</p><p style="font-size:13px">Dress in purple</p><p style="margin-top:14px;font-size:13px;line-height:1.5;position:relative"><b>📍 Danapith Fire Station</b><br>2HCP+QH9, Danapith Rd, Opp A.M.C Petrol Pump, Old City, Pankore Naka, Khadia, Ahmedabad, Gujarat 380001</p><a class="btn" id="rl" target="_blank" rel="noopener" href="#" style="color:var(--ch);border-color:var(--ch);position:relative">View location</a></div></section>
+  <p class="eb" style="color:var(--ch)">Grand Reception</p><h2>An evening of joy</h2><p class="big">Wednesday, 1 December 2027</p><p style="margin:2px 0 8px">7:00 PM · Danapith</p><p style="font-size:13px">Dress in purple</p><p style="margin-top:14px;font-size:13px;line-height:1.5;position:relative"><b>📍 Danapith Fire Station</b><br>2HCP+QH9, Danapith Rd, Opp A.M.C Petrol Pump, Old City, Pankore Naka, Khadia, Ahmedabad, Gujarat 380001</p><a class="btn" id="rl" target="_blank" rel="noopener" href="#" style="color:var(--ch);border-color:var(--ch);position:relative">View location</a></div></section>
 
 <section class="off"><p class="eb bi">Location</p><h2 class="bi">Find your way</h2>
   <a class="map bi" id="mp" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 320 190" width="100%"><rect width="320" height="190" fill="#f3ead8"/><path d="M0 150Q70 120 140 140T320 110V190H0Z" fill="#cfe3c2"/><g stroke="#fff" stroke-width="12" fill="none"><path d="M-10 60H330"/><path d="M90 -10V200"/><path d="M230 -10V200"/></g><path class="rt" d="M40 170V60H90V95H230V40" fill="none" stroke="#6e1f2f" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="170" r="7" fill="#c9a24b"/><g class="pin"><circle cx="230" cy="22" r="16" fill="#6e1f2f"/><circle cx="230" cy="22" r="6" fill="#f6e2a0"/></g></svg></a>
@@ -191,15 +266,45 @@ x.fillStyle='#7a2a14';x.beginPath();x.moveTo(78,330);x.lineTo(182,330);x.lineTo(
 return c.toDataURL('image/jpeg',.92)}
 var R1=rose(260,'#7a1630','#e0607a'),R2=rose(260,'#d9708a','#fde0e6'),STR=strand();
 $$('#b1 img,#f2 img').forEach(function(i){i.src=R1});$$('#b2 img,#f1 img').forEach(function(i){i.src=R2});
-$$('[data-r="1"]').forEach(function(i){i.src=R2});var GN='photos/ganesh.webp';$$('[data-gn]').forEach(function(i){i.src=GN});$$('[data-r="2"]').forEach(function(i){i.src=R1});
+$$('[data-r="1"]').forEach(function(i){i.src=R2});var GN='ganesh.webp';$$('[data-gn]').forEach(function(i){i.src=GN});$$('[data-r="2"]').forEach(function(i){i.src=R1});
 var dc=$('#deco'),h='';
 h+='<div class="rs" data-k="0" style="left:-18px;top:-10px;width:110px"><img src="'+R1+'" alt=""></div><div class="rs" data-k="1" style="right:-18px;top:-10px;width:100px"><img src="'+R2+'" alt=""></div>';
 h+='<div class="rs" data-k="2" style="left:-34px;bottom:-30px;width:150px"><img src="'+R2+'" alt=""></div><div class="rs" data-k="3" style="right:-38px;bottom:-30px;width:160px"><img src="'+R1+'" alt=""></div><div class="rs" data-k="4" style="left:-20px;top:46%;width:70px"><img src="'+R1+'" alt=""></div><div class="rs" data-k="5" style="right:-22px;top:34%;width:74px"><img src="'+R2+'" alt=""></div>';
 [[14,80],[30,140],[48,100],[66,160],[84,90]].forEach(function(s,i){h+='<div class="st" style="left:'+s[0]+'%;height:'+s[1]+'px"><img src="'+STR+'" alt=""></div>'});dc.innerHTML=h;
-var F=[['Haldi','🌼','Thursday, 26 Nov 2026','Time &amp; place to be shared','Wear yellow','#f2c230','h'],['Mehendi','🌿','Friday, 27 Nov 2026','Time &amp; place to be shared','Wear green','#3f9a54','m'],['Sangeet','💃','Saturday, 28 Nov 2026','Time &amp; place to be shared','Indo-western · purple &amp; pink','linear-gradient(#8a4fc4,#e58aa8)','s'],['Baraat &amp; Pheras','🔥','Monday, 30 Nov 2026','Pheras at 4:00 PM · Danapith Fire Station','Festive · red &amp; gold','linear-gradient(#c8202e,#d9b45b)','p']];
+var F=[['Haldi','🌼','Friday, 26 Nov 2027','Time &amp; place to be shared','Wear yellow','#f2c230','h'],['Mehendi','🌿','Saturday, 27 Nov 2027','Time &amp; place to be shared','Wear green','#3f9a54','m'],['Sangeet','💃','Sunday, 28 Nov 2027','Time &amp; place to be shared','Indo-western · purple &amp; pink','linear-gradient(#8a4fc4,#e58aa8)','s'],['Baraat &amp; Pheras','🔥','Tuesday, 30 Nov 2027','Pheras at 4:00 PM · Danapith Fire Station','Festive · red &amp; gold','linear-gradient(#c8202e,#d9b45b)','p']];
 $('#fc').innerHTML=F.map(function(f){return'<div class="c fc"><div class="bg" style="background-image:url('+scene(f[6])+')"></div><span class="ic">'+f[1]+'</span><div class="tx"><h3>'+f[0]+'</h3><b>'+f[2]+'</b><br>'+f[3]+'<div class="dr"><span class="sw" style="background:'+f[5]+'"></span><span>'+f[4]+'</span></div></div></div>'}).join('');
-var PH=[['photos/photo1.jpg','Where every smile began'],['photos/photo2.jpg','You, me and a thousand lights'],['photos/photo3.jpg','Together, forever']];
-$('#pc').innerHTML=PH.map(function(p){return'<div class="c ph"><img src="'+p[0]+'" alt="'+p[1]+'"><p>'+p[1]+'</p></div>'}).join('');
+var SITE='https://ayushi01070.github.io/weddingcard/';
+var PH=[
+  ['photo1.jpg','Where every smile began'],
+  ['photo2.jpg','You, me and a thousand lights'],
+  ['photo3.jpg','Together, forever']
+];
+
+var photoGallery=document.getElementById('pc');
+photoGallery.innerHTML='';
+PH.forEach(function(p){
+  var card=document.createElement('div');
+  card.className='ph';
+  var img=document.createElement('img');
+  img.alt=p[1];
+  img.loading='lazy';
+  img.style.cssText='width:100%;height:420px;object-fit:cover;display:block;border-radius:14px;';
+  img.onerror=function(){
+    img.onerror=null;
+    img.src=SITE+'photos/'+p[0];
+    img.onerror=function(){
+      card.classList.add('photo-missing');
+      img.style.display='none';
+      caption.textContent=p[1]+' — '+p[0]+' not found. Check the exact filename in GitHub.';
+    };
+  };
+  img.src=SITE+p[0];
+  var caption=document.createElement('p');
+  caption.textContent=p[1];
+  card.appendChild(img);
+  card.appendChild(caption);
+  photoGallery.appendChild(card);
+});
 function car(root,dots){var cs=[].slice.call(root.children),n=cs.length,i=0,sx=null;dots.innerHTML=cs.map(function(){return'<i></i>'}).join('');var ds=[].slice.call(dots.children);
 function dist(k){return((k-i+n/2)%n+n)%n-n/2}
 function lay(){cs.forEach(function(c,k){var d=dist(k),a=Math.abs(d);c.style.transform='translate3d('+d*56+'%,'+a*10+'px,'+(-a*60)+'px) rotateY('+(-d*30)+'deg) scale('+(1-a*.1)+')';c.style.zIndex=9-Math.round(a);c.style.opacity=a>1.1?0:1;c.style.pointerEvents=a>1.1?'none':'auto';c.classList.toggle('s',a>.4)});ds.forEach(function(e,k){e.classList.toggle('on',k==i)})}
@@ -207,7 +312,7 @@ function go(s){i=(i+s+n)%n;lay()}
 root.addEventListener('pointerdown',function(e){sx=e.clientX});
 root.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(dx<-35)go(1);else if(dx>35)go(-1);else{var c=e.target.closest('.c'),k=cs.indexOf(c);if(c&&k!=i)go(dist(k)>0?1:-1)}});
 root.addEventListener('pointercancel',function(){sx=null});lay()}
-car($('#fc'),$('#fd'));car($('#pc'),$('#pd'));
+car($('#fc'),$('#fd')); // Photo gallery is a fixed, equal-size vertical stack; do not apply carousel transforms.
 var ENC=encodeURIComponent(ADDR);$('#mp').href='https://www.google.com/maps/search/?api=1&query='+ENC;$('#rl').href='https://www.google.com/maps/search/?api=1&query='+ENC;$('#dr').href='https://www.google.com/maps/dir/?api=1&destination='+ENC;
 $('#cp').onclick=function(){var b=this,ok=function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy address'},2000)};function fb(){var t=document.createElement('textarea');t.value=ADDR;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();ok()}try{navigator.clipboard.writeText(ADDR).then(ok,fb)}catch(e){fb()}};
 var cv=$('#fx'),cx=cv.getContext('2d'),P=[],run=0,DPR=Math.min(devicePixelRatio||1,2);
@@ -227,12 +332,12 @@ function finish(){if(done)return;done=1;fing.style.display='none';anim(1,functio
 tas.addEventListener('pointermove',function(e){if(!dn)return;mv=Math.max(mv,Math.abs(e.clientY-y0));setP(p0+(e.clientY-y0)/H)});
 tas.addEventListener('pointerup',function(){if(!dn)return;dn=0;if(mv<8||p>.35)finish();else anim(0,function(){fing.style.display=''})})})();
 setP(0);
-var T=new Date('2026-11-30T16:00:00+05:30').getTime(),cd=$('#cdl');
+var T=new Date('2027-11-30T16:00:00+05:30').getTime(),cd=$('#cdl');
 function cnt(){var t=Math.max(0,T-Date.now()),z=function(n){return String(n).padStart(2,'0')};cd.textContent=Math.floor(t/864e5)+'d · '+z(Math.floor(t/36e5)%24)+'h · '+z(Math.floor(t/6e4)%60)+'m · '+z(Math.floor(t/1e3)%60)+'s'}cnt();setInterval(cnt,1000);
 var au=$('#au'),mu=$('#mu'),fd;
 function fade(to){clearInterval(fd);fd=setInterval(function(){var v=au.volume+(to>au.volume?.02:-.02);v=Math.min(1,Math.max(0,v));au.volume=v;if(Math.abs(v-to)<.021){au.volume=to;clearInterval(fd);if(!to)au.pause()}},120)}
 function playM(){au.volume=0;var q=au.play();if(q&&q.then)q.then(function(){fade(.5);mu.textContent='❚❚'}).catch(function(){mu.textContent='▶'})}
-mu.onclick=function(){if(au.paused)playM();else{fade(0);mu.textContent='▶'}};
+mu.onclick=function(){if(au.paused){playM()}else{fade(0);mu.textContent='▶'}};
 var ready=0;
 function to(pr,ms){return Promise.race([pr,new Promise(function(r){setTimeout(r,ms)})])}
 var jobs=[to(document.fonts?document.fonts.ready:0,6000),to(new Promise(function(r){if(au.readyState>3)r();else{au.addEventListener('canplaythrough',r,{once:true});au.addEventListener('error',r,{once:true});try{au.load()}catch(e){r()}}}),6000)];
