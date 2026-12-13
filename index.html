@@ -12,10 +12,10 @@ body{font:400 15px/1.6 Montserrat,system-ui,sans-serif;color:var(--ink);overflow
 body.lock{overflow:hidden;height:100%}
 h1,h2,h3,.pf{font-family:'Playfair Display',Georgia,serif;font-weight:500}
 #bgf{position:fixed;inset:0;background:linear-gradient(170deg,#fffaf3,#f8e4dd 60%,#f3d3d2);z-index:0}
-#scene{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 35%,#fde9e4,#f3cfd0 75%);overflow:hidden;perspective:1100px;display:grid;place-items:center;transition:opacity .9s}
+#scene{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 35%,#fff5ed 0%,#fde4df 48%,#edc2c8 100%);overflow:hidden;perspective:1100px;display:grid;place-items:center;transition:opacity .9s;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(72px + env(safe-area-inset-bottom,0px));isolation:isolate}#scene:before,#scene:after{content:'✿  ❀  ✿';position:absolute;z-index:1;color:#b88745;opacity:.5;letter-spacing:clamp(12px,5vw,34px);font-size:clamp(24px,7vw,48px);pointer-events:none;text-shadow:0 2px 8px #fff}#scene:before{top:5%;left:50%;transform:translateX(-50%);white-space:nowrap}#scene:after{bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap}
 #scene.gone{opacity:0;pointer-events:none}
-#zoom{position:relative;z-index:2;transition:transform 1.9s cubic-bezier(.6,0,.3,1);transform-style:preserve-3d}
-#book{position:relative;width:min(64vw,260px);aspect-ratio:3/4.2;transform-style:preserve-3d;transform:rotateY(-12deg) rotateX(4deg);cursor:pointer}
+#zoom{position:relative;z-index:2;transition:transform 1.9s cubic-bezier(.6,0,.3,1);transform-style:preserve-3d;display:grid;place-items:center;max-width:100%;max-height:100%}
+#book{position:relative;width:clamp(190px,min(72vw,calc((100svh - 170px)*.714)),340px);max-width:100%;max-height:calc(100svh - 170px);aspect-ratio:3/4.2;transform-style:preserve-3d;transform:rotateY(-8deg) rotateX(2deg);cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 18px 26px rgba(110,31,47,.2))}
 .pg{position:absolute;inset:0;background:var(--ivory);border-radius:4px 10px 10px 4px;display:grid;place-items:center;box-shadow:0 18px 30px rgba(110,31,47,.35)}
 .pg .med{width:42%;height:auto;aspect-ratio:1}
 #cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.5,0,.2,1)}
@@ -28,7 +28,7 @@ h1,h2,h3,.pf{font-family:'Playfair Display',Georgia,serif;font-weight:500}
 .rb,.rf{position:absolute;pointer-events:none;will-change:transform}
 .rb img,.rf img{display:block;width:100%}
 .rb img{filter:blur(4px)}.rf img{filter:blur(2px)}
-#ldn{position:absolute;bottom:12svh;left:0;right:0;text-align:center;z-index:3;color:var(--wine);font-size:14px;letter-spacing:.08em}
+#ldn{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:10px;right:10px;text-align:center;z-index:4;color:var(--wine);font-size:clamp(11px,3.5vw,14px);letter-spacing:.08em;padding:8px 12px;border-radius:30px;background:rgba(255,250,245,.72);backdrop-filter:blur(6px);pointer-events:none}
 .sp{display:inline-block;width:16px;height:16px;border:2px solid var(--gold);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
 #tap{display:none;animation:pu 1.8s ease-in-out infinite}
@@ -204,7 +204,7 @@ section:has(#pc){text-align:center!important}
     <div id="cover"><div class="face front"><img class="med" data-gn alt="Ganesh ji"><h1 class="pf" style="font-size:22px">Wedding<br>Invitation</h1><small>Shubh Vivah</small></div><div class="face back"></div></div></div></div>
   <div class="rf" id="f1" style="left:-12%;bottom:-6%;width:56%"><img alt=""></div>
   <div class="rf" id="f2" style="right:-14%;bottom:8%;width:42%"><img alt=""></div>
-  <div id="ldn"><span id="ldt"><span class="sp"></span>Preparing your invitation…</span><span id="tap">Tap the book to open</span></div>
+  <div id="ldn"><span id="ldt"><span class="sp"></span>Preparing your invitation…</span><span id="tap">Tap anywhere on the invitation to open</span></div>
 </div>
 
 <div id="deco"></div><canvas id="fx"></canvas>
@@ -406,8 +406,10 @@ Promise.all(jobs).then(function(){ready=1;$('#ldt').style.display='none';$('#tap
 var L=[['#b1',12],['#b2',16],['#f1',-26],['#f2',-34]];
 addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;L.forEach(function(l){$(l[0]).style.transform='translate3d('+x*l[1]+'px,'+y*l[1]+'px,0)'})},{passive:true});
 var opened=0;
-$('#book').onclick=function(){if(!ready||opened)return;opened=1;$('#tap').style.display='none';$('#cover').classList.add('o');setTimeout(function(){$('#zoom').style.transform='scale(3.6)'},500);burst('pet',40);playM();
-setTimeout(function(){document.body.classList.remove('lock');$('#main').style.display='block';dc.style.display='block';mu.style.display='flex';mu.style.visibility='visible';mu.style.opacity='1';$('#scene').classList.add('gone');scrollTo(0,0);$$('.bi,section').forEach(function(e){io.observe(e)});
-$('#p1').classList.remove('off');$$('#p1 .bi')[0].classList.add('in');$$('#p1 .bi')[1].classList.add('in');
-setTimeout(function(){typ($('#n1'),'His Name',function(){typ($('#n2'),'Her Name')});[['#s1',1.2],['#am',2],['#s2',2.8],['#iv',3.6]].forEach(function(a){setTimeout(function(){$(a[0]).classList.add('in')},a[1]*1e3)})},500)},1900);setTimeout(function(){$('#scene').style.display='none'},3000)};
+function openInvitation(){if(!ready||opened)return;opened=1;$('#tap').style.display='none';$('#cover').classList.add('o');setTimeout(function(){$('#zoom').style.transform='scale(3.6)'},500);burst('pet',40);playM();
+setTimeout(function(){document.body.classList.remove('lock');$('#main').style.display='block';dc.style.display='block';mu.style.display='flex';mu.style.visibility='visible';mu.style.opacity='1';$('#scene').classList.add('gone');scrollTo(0,0);$('.bi,section').forEach(function(e){io.observe(e)});
+$('#p1').classList.remove('off');$('#p1 .bi')[0].classList.add('in');$('#p1 .bi')[1].classList.add('in');
+setTimeout(function(){typ($('#n1'),'His Name',function(){typ($('#n2'),'Her Name')});[['#s1',1.2],['#am',2],['#s2',2.8],['#iv',3.6]].forEach(function(a){setTimeout(function(){$(a[0]).classList.add('in')},a[1]*1e3)})},500)},1900);setTimeout(function(){$('#scene').style.display='none'},3000)}
+$('#book').addEventListener('click',openInvitation);
+$('#scene').addEventListener('click',openInvitation);
 </script></body></html>
