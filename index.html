@@ -439,11 +439,12 @@ var au=$('#au'),mu=$('#mu'),fd;
 function fade(to){clearInterval(fd);fd=setInterval(function(){var v=au.volume+(to>au.volume?.02:-.02);v=Math.min(1,Math.max(0,v));au.volume=v;if(Math.abs(v-to)<.021){au.volume=to;clearInterval(fd);if(!to)au.pause()}},120)}
 function playM(){au.volume=0;var q=au.play();if(q&&q.then)q.then(function(){fade(.5);mu.textContent='Ⅱ';mu.setAttribute('aria-label','Pause music');mu.title='Pause music'}).catch(function(){mu.textContent='▶';mu.setAttribute('aria-label','Play music');mu.title='Play music'})}
 mu.onclick=function(){if(au.paused){playM()}else{fade(0);mu.textContent='▶';mu.setAttribute('aria-label','Play music');mu.title='Play music'}};
-var ready=0;
-function to(pr,ms){return Promise.race([pr,new Promise(function(r){setTimeout(r,ms)})])}
-var jobs=[to(document.fonts?document.fonts.ready:0,6000),to(new Promise(function(r){if(au.readyState>3)r();else{au.addEventListener('canplaythrough',r,{once:true});au.addEventListener('error',r,{once:true});try{au.load()}catch(e){r()}}}),6000)];
-$$('img').forEach(function(i){jobs.push(to(i.decode?i.decode().catch(function(){}):0,5000))});
-Promise.all(jobs).then(function(){ready=1;$('#ldt').style.display='none';$('#tap').style.display='inline'});
+/* Do not hold the invitation behind image/audio preloading.
+   The cover opens immediately; media can finish loading in the background. */
+var ready=1;
+$('#ldt').style.display='none';
+$('#tap').style.display='inline';
+try{if(au.readyState===0)au.load()}catch(e){}
 var L=[['#b1',12],['#b2',16],['#f1',-26],['#f2',-34]];
 addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;L.forEach(function(l){$(l[0]).style.transform='translate3d('+x*l[1]+'px,'+y*l[1]+'px,0)'})},{passive:true});
 var opened=0;
